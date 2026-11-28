@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas at Willow Lake — An Official Notice</title>
+<meta name="description" content="Christmas will be held at Willow Lake. Attendance is optional. Presents are not.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pine: #1f3a2e;
+    --pine-deep: #14261e;
+    --cream: #f7f2e8;
+    --paper: #fffdf8;
+    --gold: #b8954a;
+    --berry: #8c2f2f;
+    --ink: #2b2b2b;
+    --muted: #6b6559;
+    --rule: #e3dccd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+  a { color: var(--berry); }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(20, 38, 30, 0.96);
+    color: var(--cream);
+    border-bottom: 1px solid rgba(184,149,74,.35);
+  }
+  .nav {
+    max-width: 1100px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { font-family: "Cormorant Garamond", serif; font-size: 22px; letter-spacing: .04em; }
+  .brand span { color: var(--gold); }
+  .nav ul { list-style: none; display: flex; gap: 26px; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+  .nav a { color: var(--cream); text-decoration: none; opacity: .85; }
+  .nav a:hover { opacity: 1; color: var(--gold); }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(ellipse at top, rgba(184,149,74,.18), transparent 60%),
+      linear-gradient(180deg, var(--pine-deep), var(--pine));
+    color: var(--cream);
+    text-align: center;
+    padding: 110px 24px 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .snow { position: absolute; inset: 0; pointer-events: none; }
+  .snow i {
+    position: absolute; top: -10px; width: 4px; height: 4px; border-radius: 50%;
+    background: rgba(255,255,255,.7); animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translateY(110vh); } }
+  .eyebrow { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+  .hero h1 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(44px, 7vw, 82px); line-height: 1.05; }
+  .hero h1 em { color: var(--gold); }
+  .hero p.lead { max-width: 640px; margin: 26px auto 0; font-size: 19px; opacity: .9; }
+  .divider { width: 70px; height: 1px; background: var(--gold); margin: 32px auto; }
+  .btn {
+    display: inline-block; margin-top: 10px; padding: 14px 34px;
+    border: 1px solid var(--gold); color: var(--cream); text-decoration: none;
+    letter-spacing: .14em; text-transform: uppercase; font-size: 13px; transition: .2s;
+  }
+  .btn:hover { background: var(--gold); color: var(--pine-deep); }
+
+  /* Sections */
+  section { padding: 90px 24px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .wide { max-width: 1100px; margin: 0 auto; }
+  h2 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 44px; color: var(--pine); text-align: center; line-height: 1.15; }
+  .sub { text-align: center; color: var(--muted); margin-top: 10px; font-style: italic; }
+
+  /* Announcement */
+  .notice {
+    background: var(--paper); border: 1px solid var(--rule);
+    padding: 56px 52px; margin-top: 40px; position: relative;
+    box-shadow: 0 20px 50px -30px rgba(0,0,0,.25);
+  }
+  .notice::before, .notice::after {
+    content: ""; position: absolute; inset: 10px; border: 1px solid var(--rule); pointer-events: none;
+  }
+  .notice::after { display: none; }
+  .notice p { margin-bottom: 18px; }
+  .key {
+    font-family: "Cormorant Garamond", serif; font-size: 30px; line-height: 1.3;
+    color: var(--pine); text-align: center; margin: 34px 0; padding: 26px 0;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  }
+  .key strong { color: var(--berry); font-weight: 600; }
+  .signoff { text-align: right; font-style: italic; color: var(--muted); }
+
+  /* Details grid */
+  .alt { background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 50px; }
+  .card { background: var(--cream); border: 1px solid var(--rule); padding: 34px 28px; }
+  .card .label { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  .card h3 { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 500; color: var(--pine); margin: 8px 0 12px; }
+  .card p { font-size: 15px; color: var(--muted); }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--rule); padding: 22px 0; }
+  details:first-of-type { margin-top: 40px; border-top: 1px solid var(--rule); }
+  summary { cursor: pointer; list-style: none; font-family: "Cormorant Garamond", serif; font-size: 24px; color: var(--pine); display: flex; justify-content: space-between; }
+  summary::after { content: "+"; color: var(--gold); }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 12px; color: var(--ink); }
+
+  /* Policy */
+  .policy { counter-reset: p; list-style: none; margin-top: 40px; }
+  .policy li { counter-increment: p; padding: 18px 0 18px 60px; position: relative; border-bottom: 1px dashed var(--rule); }
+  .policy li::before {
+    content: counter(p, upper-roman) "."; position: absolute; left: 0; top: 16px;
+    font-family: "Cormorant Garamond", serif; font-size: 22px; color: var(--gold);
+  }
+
+  /* RSVP */
+  .rsvp { background: var(--pine); color: var(--cream); text-align: center; }
+  .rsvp h2 { color: var(--cream); }
+  .rsvp .sub { color: rgba(247,242,232,.7); }
+  .choices { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+  .choices button {
+    font: inherit; cursor: pointer; padding: 16px 30px; letter-spacing: .1em; text-transform: uppercase; font-size: 13px;
+    background: transparent; color: var(--cream); border: 1px solid var(--gold); transition: .2s;
+  }
+  .choices button:hover { background: var(--gold); color: var(--pine-deep); }
+  #reply {
+    max-width: 560px; margin: 34px auto 0; min-height: 60px;
+    font-family: "Cormorant Garamond", serif; font-size: 24px; font-style: italic; color: var(--gold);
+  }
+
+  footer { background: var(--pine-deep); color: rgba(247,242,232,.6); text-align: center; padding: 40px 24px; font-size: 13px; }
+  footer .fine { margin-top: 10px; font-size: 11px; opacity: .7; max-width: 640px; margin-left: auto; margin-right: auto; }
+
+  @media (max-width: 680px) {
+    .nav ul { display: none; }
+    .notice { padding: 40px 26px; }
+    .key { font-size: 24px; }
+    h2 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">Willow Lake <span>·</span> Christmas</div>
+    <ul>
+      <li><a href="#notice">The Notice</a></li>
+      <li><a href="#details">Details</a></li>
+      <li><a href="#policy">Gift Policy</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#rsvp">RSVP</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="snow" id="snow"></div>
+  <div class="eyebrow">An Official Holiday Notice</div>
+  <h1>Christmas Is at<br><em>Willow Lake.</em></h1>
+  <div class="divider"></div>
+  <p class="lead">This page has been prepared so that nobody can say later that they "weren't told." Consider yourself told.</p>
+  <div style="margin-top:34px"><a class="btn" href="#notice">Read the Notice (Carefully)</a></div>
+</section>
+
+<section id="notice">
+  <div class="wrap">
+    <h2>A Warm Holiday Message</h2>
+    <p class="sub">Warm. Very warm. Read it twice if needed.</p>
+
+    <div class="notice">
+      <p>Dear Valued Family Member,</p>
+      <p>We hope this message finds you well, and that it finds you <em>this time</em>, since some of our previous messages apparently did not.</p>
+      <p>After much discussion, very little of which you attended, a decision has been made regarding this year's holiday plans. We know how much you appreciate being consulted, so we want you to know you were thought of. Briefly.</p>
+
+      <div class="key">
+        We will be having Christmas at <strong>Willow Lake</strong>.<br>
+        You will only get your presents if you come to <strong>Willow Lake</strong>.
+      </div>
+
+      <p>We understand this may come as a surprise. Plans changing without asking everyone first can be upsetting. We wouldn't know, of course, because that has never happened to us. Not once. Not even last year.</p>
+      <p>Your presents have been lovingly wrapped and will be waiting under the tree. They will not be mailed, dropped off, or "brought by later." They are not going anywhere. Neither, it seems, is anyone else, because everyone else has already said yes.</p>
+      <p>We truly hope to see you there. We have saved you a seat. It is next to the door, in case you need to leave early again.</p>
+      <p class="signoff">With all the love you've earned,<br>The Family</p>
+    </div>
+  </div>
+</section>
+
+<section id="details" class="alt">
+  <div class="wide">
+    <h2>Event Details</h2>
+    <p class="sub">Provided in writing, for the record.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="label">Location</div>
+        <h3>Willow Lake</h3>
+        <p>Not your house. Not "somewhere closer." Willow Lake. It has been Willow Lake for weeks, and it will be Willow Lake on the day.</p>
+      </div>
+      <div class="card">
+        <div class="label">Date</div>
+        <h3>Christmas</h3>
+        <p>December 25th. The same day it has been every single year, in case that detail was the confusing part.</p>
+      </div>
+      <div class="card">
+        <div class="label">Dress Code</div>
+        <h3>Festive</h3>
+        <p>Holiday attire is welcome. So is a pleasant attitude, which we've heard can be worn with anything.</p>
+      </div>
+      <div class="card">
+        <div class="label">What to Bring</div>
+        <h3>Yourself</h3>
+        <p>That's genuinely all. No dish, no complaints, no list of how it was done better in 2019. Just you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="policy">
+  <div class="wrap">
+    <h2>Official Gift Distribution Policy</h2>
+    <p class="sub">Effective immediately. Non-negotiable. Lovingly enforced.</p>
+    <ol class="policy">
+      <li>Presents will be distributed exclusively at Willow Lake, in person, to people who are physically at Willow Lake.</li>
+      <li>Presents will not be shipped. We checked. We just don't want to.</li>
+      <li>Calling on Christmas morning to ask "where your gift is" will be met with a cheerful reminder of its exact location: Willow Lake.</li>
+      <li>Sending someone else to collect your presents on your behalf is not permitted. We admire the creativity, though.</li>
+      <li>Presents left unclaimed after the holidays will be gently re-gifted to someone who showed up. We think that's only fair.</li>
+      <li>Any feedback on this policy may be submitted in person. At Willow Lake.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <h2>Frequently Asked Questions</h2>
+    <p class="sub">Asked frequently. Mostly by one person.</p>
+
+    <details>
+      <summary>Why wasn't I asked about the location?</summary>
+      <p>You were. Several times. We have the read receipts. We also have the screenshots, but we're choosing to be the bigger people this season.</p>
+    </details>
+    <details>
+      <summary>Can we do it at my place instead?</summary>
+      <p>What a generous offer. No.</p>
+    </details>
+    <details>
+      <summary>Can't you just drop my presents off?</summary>
+      <p>We could. We could also simply see you at Willow Lake, which is a much nicer way to spend Christmas, don't you think?</p>
+    </details>
+    <details>
+      <summary>Is this website a little passive-aggressive?</summary>
+      <p>Not at all. It is a professional, informational resource made with great care and absolutely no feelings about anything that happened at Thanksgiving.</p>
+    </details>
+    <details>
+      <summary>What if I'm "busy"?</summary>
+      <p>Then we'll miss you, and your presents will miss you even more. They'll be at Willow Lake, waiting patiently, which is more than we can say for some people.</p>
+    </details>
+    <details>
+      <summary>Who made this website?</summary>
+      <p>Someone who loves you very much and has had just about enough.</p>
+    </details>
+  </div>
+</section>
+
+<section id="rsvp" class="rsvp">
+  <div class="wrap">
+    <h2>Kindly RSVP</h2>
+    <p class="sub">Please choose the option that best reflects your holiday spirit.</p>
+    <div class="choices">
+      <button data-r="yes">I'll be at Willow Lake</button>
+      <button data-r="maybe">Maybe</button>
+      <button data-r="no">I won't be coming</button>
+    </div>
+    <div id="reply" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer>
+  <div>© Christmas at Willow Lake · Prepared with love, patience, and a deep breath</div>
+  <div class="fine">This notice is provided for informational purposes and may be shown to other family members as evidence that you were, in fact, informed. Presents are subject to attendance. Attendance is subject to you getting in the car.</div>
+</footer>
+
+<script>
+  // Gentle snowfall
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 60; i++) {
+    const f = document.createElement('i');
+    const s = Math.random() * 4 + 2;
+    f.style.left = Math.random() * 100 + '%';
+    f.style.width = f.style.height = s + 'px';
+    f.style.opacity = Math.random() * .6 + .2;
+    f.style.animationDuration = (Math.random() * 10 + 8) + 's';
+    f.style.animationDelay = (-Math.random() * 18) + 's';
+    snow.appendChild(f);
+  }
+
+  // RSVP responses
+  const replies = {
+    yes: "Wonderful! See, was that so hard? Your presents are thrilled.",
+    maybe: "“Maybe” has been noted. Your presents will also “maybe” be there.",
+    no: "Understood. Your presents will be at Willow Lake. Enjoy your Christmas wherever it is you'd rather be."
+  };
+  document.querySelectorAll('.choices button').forEach(b =>
+    b.addEventListener('click', () => {
+      document.getElementById('reply').textContent = replies[b.dataset.r];
+    })
+  );
+</script>
+</body>
+</html>
