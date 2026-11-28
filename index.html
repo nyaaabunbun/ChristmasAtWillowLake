@@ -32,23 +32,6 @@
   .serif { font-family: "Cormorant Garamond", Georgia, serif; }
   a { color: var(--berry); }
 
-  /* Header */
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(20, 38, 30, 0.96);
-    color: var(--cream);
-    border-bottom: 1px solid rgba(184,149,74,.35);
-  }
-  .nav {
-    max-width: 1100px; margin: 0 auto; padding: 14px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  }
-  .brand { font-family: "Cormorant Garamond", serif; font-size: 22px; letter-spacing: .04em; }
-  .brand span { color: var(--gold); }
-  .nav ul { list-style: none; display: flex; gap: 26px; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
-  .nav a { color: var(--cream); text-decoration: none; opacity: .85; }
-  .nav a:hover { opacity: 1; color: var(--gold); }
-
   /* Hero */
   .hero {
     background:
@@ -113,12 +96,10 @@
   .card p { font-size: 15px; color: var(--muted); }
 
   /* FAQ */
-  details { border-bottom: 1px solid var(--rule); padding: 22px 0; }
-  details:first-of-type { margin-top: 40px; border-top: 1px solid var(--rule); }
-  summary { cursor: pointer; list-style: none; font-family: "Cormorant Garamond", serif; font-size: 24px; color: var(--pine); display: flex; justify-content: space-between; }
-  summary::after { content: "+"; color: var(--gold); }
-  details[open] summary::after { content: "–"; }
-  details p { margin-top: 12px; color: var(--ink); }
+  .faq-list { margin-top: 40px; border-top: 1px solid var(--rule); }
+  .qa { border-bottom: 1px solid var(--rule); padding: 24px 0; }
+  .qa h4 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 24px; color: var(--pine); }
+  .qa p { margin-top: 8px; }
 
   /* Policy */
   .policy { counter-reset: p; list-style: none; margin-top: 40px; }
@@ -147,7 +128,6 @@
   footer .fine { margin-top: 10px; font-size: 11px; opacity: .7; max-width: 640px; margin-left: auto; margin-right: auto; }
 
   @media (max-width: 680px) {
-    .nav ul { display: none; }
     .notice { padding: 40px 26px; }
     .key { font-size: 24px; }
     h2 { font-size: 34px; }
@@ -156,29 +136,15 @@
 </head>
 <body>
 
-<header>
-  <nav class="nav">
-    <div class="brand">Willow Lake <span>·</span> Christmas</div>
-    <ul>
-      <li><a href="#notice">The Notice</a></li>
-      <li><a href="#details">Details</a></li>
-      <li><a href="#policy">Gift Policy</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#rsvp">RSVP</a></li>
-    </ul>
-  </nav>
-</header>
-
 <section class="hero">
   <div class="snow" id="snow"></div>
   <div class="eyebrow">An Official Holiday Notice</div>
   <h1>Christmas Is at<br><em>Willow Lake.</em></h1>
   <div class="divider"></div>
   <p class="lead">This page has been prepared so that nobody can say later that they "weren't told." Consider yourself told.</p>
-  <div style="margin-top:34px"><a class="btn" href="#notice">Read the Notice (Carefully)</a></div>
 </section>
 
-<section id="notice">
+<section>
   <div class="wrap">
     <h2>A Warm Holiday Message</h2>
     <p class="sub">Warm. Very warm. Read it twice if needed.</p>
@@ -193,6 +159,7 @@
         You will only get your presents if you come to <strong>Willow Lake</strong>.
       </div>
 
+      <p>Yes, Willow Lake is a bit of a drive. We're aware. We looked at a map and everything. But we're confident that anyone who truly values family will find the time, and we're sure that includes you.</p>
       <p>We understand this may come as a surprise. Plans changing without asking everyone first can be upsetting. We wouldn't know, of course, because that has never happened to us. Not once. Not even last year.</p>
       <p>Your presents have been lovingly wrapped and will be waiting under the tree. They will not be mailed, dropped off, or "brought by later." They are not going anywhere. Neither, it seems, is anyone else, because everyone else has already said yes.</p>
       <p>We truly hope to see you there. We have saved you a seat. It is next to the door, in case you need to leave early again.</p>
@@ -201,7 +168,7 @@
   </div>
 </section>
 
-<section id="details" class="alt">
+<section class="alt">
   <div class="wide">
     <h2>Event Details</h2>
     <p class="sub">Provided in writing, for the record.</p>
@@ -226,11 +193,16 @@
         <h3>Yourself</h3>
         <p>That's genuinely all. No dish, no complaints, no list of how it was done better in 2019. Just you.</p>
       </div>
+      <div class="card">
+        <div class="label">Travel Time</div>
+        <h3>Worth It</h3>
+        <p>It's a long drive. So is a long silence after you skip another holiday. We'd pick the drive, but that's just us.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="policy">
+<section>
   <div class="wrap">
     <h2>Official Gift Distribution Policy</h2>
     <p class="sub">Effective immediately. Non-negotiable. Lovingly enforced.</p>
@@ -245,39 +217,24 @@
   </div>
 </section>
 
-<section id="faq" class="alt">
+<section class="alt">
   <div class="wrap">
     <h2>Frequently Asked Questions</h2>
     <p class="sub">Asked frequently. Mostly by one person.</p>
+    <div class="faq-list">
 
-    <details>
-      <summary>Why wasn't I asked about the location?</summary>
-      <p>You were. Several times. We have the read receipts. We also have the screenshots, but we're choosing to be the bigger people this season.</p>
-    </details>
-    <details>
-      <summary>Can we do it at my place instead?</summary>
-      <p>What a generous offer. No.</p>
-    </details>
-    <details>
-      <summary>Can't you just drop my presents off?</summary>
-      <p>We could. We could also simply see you at Willow Lake, which is a much nicer way to spend Christmas, don't you think?</p>
-    </details>
-    <details>
-      <summary>Is this website a little passive-aggressive?</summary>
-      <p>Not at all. It is a professional, informational resource made with great care and absolutely no feelings about anything that happened at Thanksgiving.</p>
-    </details>
-    <details>
-      <summary>What if I'm "busy"?</summary>
-      <p>Then we'll miss you, and your presents will miss you even more. They'll be at Willow Lake, waiting patiently, which is more than we can say for some people.</p>
-    </details>
-    <details>
-      <summary>Who made this website?</summary>
-      <p>Someone who loves you very much and has had just about enough.</p>
-    </details>
+    <div class="qa"><h4>Why wasn't I asked about the location?</h4><p>You were. Several times. We have the read receipts. We also have the screenshots, but we're choosing to be the bigger people this season.</p></div>
+    <div class="qa"><h4>Can we do it at my place instead?</h4><p>What a generous offer. No.</p></div>
+    <div class="qa"><h4>Isn't Willow Lake really far?</h4><p>It is far. Everyone else is making the trip anyway. Funny how that works when people want to be somewhere.</p></div>
+    <div class="qa"><h4>Can't you just drop my presents off?</h4><p>We could. We could also simply see you at Willow Lake, which is a much nicer way to spend Christmas, don't you think?</p></div>
+    <div class="qa"><h4>Is this website a little passive-aggressive?</h4><p>Not at all. It is a professional, informational resource made with great care and absolutely no feelings about anything that happened at Thanksgiving.</p></div>
+    <div class="qa"><h4>What if I'm "busy"?</h4><p>Then we'll miss you, and your presents will miss you even more. They'll be at Willow Lake, waiting patiently, which is more than we can say for some people.</p></div>
+    <div class="qa"><h4>Who made this website?</h4><p>Someone who loves you very much and has had just about enough.</p></div>
+    </div>
   </div>
 </section>
 
-<section id="rsvp" class="rsvp">
+<section class="rsvp">
   <div class="wrap">
     <h2>Kindly RSVP</h2>
     <p class="sub">Please choose the option that best reflects your holiday spirit.</p>
